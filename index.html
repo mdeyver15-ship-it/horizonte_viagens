@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horizonte Viagens | Seu próximo horizonte começa aqui</title>
+<meta name="description" content="Horizonte Viagens: destinos nacionais e internacionais, pacotes e planejamento personalizado. Site demonstrativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   1. VARIÁVEIS (paleta) - edite as cores aqui
+   ========================================================== */
+:root{
+  --azul:#123653; --oceano:#247BA0; --claro:#A9D6E5; --areia:#E8D8BE;
+  --branco:#FFFFFF; --cinza:#F4F6F7; --ouro:#D5AA65; --texto:#25384a; --suave:#5e7183;
+  --raio:20px; --sombra:0 10px 30px rgba(18,54,83,.12); --max:1200px;
+  --titulo:'Cormorant Garamond',Georgia,serif; --corpo:'Inter',system-ui,sans-serif;
+}
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--corpo);color:var(--texto);background:var(--branco);line-height:1.65;font-size:17px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--titulo);color:var(--azul);line-height:1.1;font-weight:700}
+.container{width:min(100% - 40px,var(--max));margin-inline:auto}
+section{padding:96px 0}
+h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+.eyebrow{display:block;color:var(--ouro);text-transform:uppercase;letter-spacing:.2em;font-size:.78rem;font-weight:600;margin-bottom:12px}
+.section-head{max-width:640px;margin-bottom:46px}
+.section-head p{color:var(--suave);margin-top:14px}
+.centro{text-align:center;margin-inline:auto}
+.tag-demo{font-size:.7rem;font-weight:600;color:var(--oceano);background:#e5f3f8;padding:3px 10px;border-radius:999px}
+.nota{font-size:.82rem;color:var(--suave);margin-top:18px}
+/* ==========================================================
+   3. BOTÕES
+   ========================================================== */
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;border:2px solid var(--ouro);background:var(--ouro);color:var(--azul);font-weight:600;font-family:inherit;font-size:.98rem;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(213,170,101,.4)}
+.btn-outline{background:transparent;color:var(--branco);border-color:rgba(255,255,255,.65)}
+.btn-outline:hover{background:rgba(255,255,255,.14);box-shadow:none}
+.btn-azul{background:var(--azul);border-color:var(--azul);color:var(--branco)}
+.btn-azul:hover{background:var(--oceano);border-color:var(--oceano);box-shadow:0 10px 24px rgba(36,123,160,.3)}
+.btn-sm{padding:10px 20px;font-size:.88rem}
+.btn-link{color:var(--oceano);font-weight:600;font-size:.92rem;cursor:pointer}
+.btn-link:hover{color:var(--azul)}
+/* ==========================================================
+   4. IMAGENS SUBSTITUÍVEIS (placeholder + object-fit, sem distorcer)
+   ========================================================== */
+.img-slot{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--claro),#8fc3d6)}
+.img-slot::before{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:.78rem;color:var(--azul);opacity:.75}
+.img-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.img-slot img.sem-imagem{display:none}
+/* ==========================================================
+   5. CABEÇALHO
+   ========================================================== */
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s}
+header.rolou{background:rgba(18,54,83,.95);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{font-family:var(--titulo);font-size:1.7rem;font-weight:700;color:var(--branco);display:flex;align-items:center;gap:10px}
+.logo span{color:var(--ouro)}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a:not(.btn){color:#fff;font-size:.93rem;opacity:.9;transition:color .2s}
+.menu a:not(.btn):hover{color:var(--ouro)}
+.menu-toggle{display:none;background:none;border:0;color:#fff;font-size:1.9rem;cursor:pointer}
+/* ==========================================================
+   6. HERO
+   ========================================================== */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:140px 0 150px;background:var(--azul);color:#fff;overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,54,83,.55) 0%,rgba(18,54,83,.35) 45%,rgba(18,54,83,.8) 100%)}
+.hero-img::before{color:var(--claro)}
+.hero-conteudo{position:relative;z-index:2;max-width:760px}
+.hero h1{color:#fff;font-size:clamp(3rem,7.5vw,5.8rem);margin-bottom:22px}
+.hero h1 em{color:var(--ouro);font-style:italic}
+.hero p{font-size:1.15rem;max-width:560px;opacity:.92;margin-bottom:34px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+/* ==========================================================
+   7. BUSCADOR
+   ========================================================== */
+.buscador{position:relative;z-index:5;margin-top:-76px;padding:0 0 20px}
+.busca-form{background:var(--branco);border-radius:var(--raio);box-shadow:0 20px 50px rgba(18,54,83,.2);padding:26px;display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr 1fr auto;gap:14px;align-items:end;border-top:4px solid var(--ouro)}
+label{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d5dee5;border-radius:12px;font-family:inherit;font-size:1rem;color:var(--texto);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--oceano);border-color:var(--oceano)}
+textarea{min-height:110px;resize:vertical}
+/* ==========================================================
+   8. DESTINOS
+   ========================================================== */
+.tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap}
+.tab{padding:10px 24px;border-radius:999px;border:1px solid #cdd9e0;background:#fff;color:var(--azul);font-family:inherit;font-size:.93rem;font-weight:500;cursor:pointer;transition:all .25s}
+.tab:hover{border-color:var(--oceano)}
+.tab.ativo{background:var(--azul);color:#fff;border-color:var(--azul)}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dest{position:relative;border-radius:var(--raio);overflow:hidden;aspect-ratio:4/5;color:#fff;display:flex;align-items:flex-end;box-shadow:var(--sombra)}
+.dest:hover img{transform:scale(1.07)}
+.dest::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(18,54,83,.92));z-index:1}
+.dest-info{position:relative;z-index:2;padding:24px}
+.dest-info small{color:var(--ouro);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:600}
+.dest-info h3{color:#fff;font-size:2rem;margin:4px 0 6px}
+.dest-info p{font-size:.92rem;opacity:.9;margin-bottom:12px}
+.dest-info .btn-link{color:var(--ouro)}
+.dest.oculto{display:none}
+/* ==========================================================
+   9. PACOTES
+   ========================================================== */
+.pacotes{background:var(--cinza)}
+.pac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pac{background:#fff;border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:transform .3s}
+.pac:hover{transform:translateY(-6px)}
+.pac:hover img{transform:scale(1.06)}
+.pac .img-slot{aspect-ratio:16/10}
+.pac-cat{position:absolute;top:14px;left:14px;z-index:2;background:var(--azul);color:#fff;font-size:.72rem;font-weight:600;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+.pac-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pac h3{font-size:1.65rem}
+.pac-dest{color:var(--oceano);font-weight:600;font-size:.9rem}
+.pac-meta{display:flex;gap:16px;font-size:.86rem;color:var(--suave);flex-wrap:wrap}
+.pac ul{font-size:.9rem;color:var(--suave);display:grid;gap:4px;flex:1}
+.pac ul li::before{content:"✓ ";color:var(--oceano);font-weight:700}
+.pac-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e6ecf0;padding-top:16px;margin-top:6px}
+.preco small{display:block;font-size:.72rem;color:var(--suave)}
+.preco strong{font-family:var(--titulo);font-size:1.9rem;color:var(--azul)}
+.pac.oculto{display:none}
+/* ==========================================================
+   10. EXPERIÊNCIAS
+   ========================================================== */
+.experiencias{background:var(--azul);color:#cfe0ea}
+.experiencias h2{color:#fff}
+.experiencias .section-head p{color:#a9c1d1}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.exp{border-radius:var(--raio);overflow:hidden;background:rgba(255,255,255,.06);transition:transform .3s,background .3s;cursor:pointer;display:block}
+.exp:hover{transform:translateY(-5px);background:rgba(255,255,255,.1)}
+.exp:hover img{transform:scale(1.07)}
+.exp .img-slot{aspect-ratio:1/1}
+.exp-body{padding:18px 20px 22px}
+.exp h3{color:#fff;font-size:1.45rem;margin-bottom:6px}
+.exp p{font-size:.88rem;opacity:.85}
+/* ==========================================================
+   11. DIFERENCIAIS
+   ========================================================== */
+.pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pilar{text-align:center;padding:30px 22px;border-radius:var(--raio);background:var(--cinza);transition:transform .3s}
+.pilar:hover{transform:translateY(-5px)}
+.pilar .ic{width:60px;height:60px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:var(--sombra);font-size:1.6rem;border:2px solid var(--ouro)}
+.pilar h3{font-size:1.5rem;margin-bottom:8px}
+.pilar p{font-size:.92rem;color:var(--suave)}
+/* ==========================================================
+   12. SOBRE
+   ========================================================== */
+.sobre{background:var(--areia)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.sobre-img{aspect-ratio:4/5;border-radius:var(--raio);box-shadow:var(--sombra);outline:2px solid var(--ouro);outline-offset:12px}
+.sobre p{margin-top:16px;color:#3b4d5d}
+.sobre .assin{font-family:var(--titulo);font-size:1.6rem;color:var(--azul);font-style:italic;margin-top:22px}
+/* ==========================================================
+   13. DEPOIMENTOS
+   ========================================================== */
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.dep{background:#fff;border-radius:var(--raio);padding:28px;box-shadow:var(--sombra);border-top:4px solid var(--ouro)}
+.estrelas{color:var(--ouro);letter-spacing:3px;margin-bottom:12px}
+.dep blockquote{font-size:.98rem;color:var(--suave);margin-bottom:20px}
+.dep-autor{display:flex;align-items:center;gap:14px}
+.avatar{width:52px;height:52px;border-radius:50%;flex-shrink:0}
+.dep-autor strong{display:block;color:var(--azul)}
+.dep-autor small{color:var(--suave)}
+/* ==========================================================
+   14. GALERIA EDITORIAL
+   ========================================================== */
+.galeria{background:var(--cinza)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px}
+.gal-grid .img-slot{border-radius:16px}
+.gal-grid .img-slot:hover img{transform:scale(1.07)}
+.g1{grid-column:span 2;grid-row:span 2} .g2{grid-row:span 2} .g5{grid-column:span 2} .g8{grid-column:span 2}
+/* ==========================================================
+   15. PLANEJE SUA VIAGEM + CONTATO
+   ========================================================== */
+.planeje{background:linear-gradient(135deg,var(--azul),var(--oceano));color:#fff}
+.planeje-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:start}
+.planeje h2{color:#fff;margin-bottom:16px}
+.planeje p{opacity:.9}
+.plan-form{background:#fff;border-radius:var(--raio);padding:30px;display:grid;gap:16px;color:var(--texto);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#retorno{font-weight:600;color:var(--oceano);min-height:1.3em;font-size:.93rem}
+.contato-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.info-lista li{margin-bottom:18px}
+.info-lista strong{display:block;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro)}
+.redes{display:flex;gap:10px;flex-wrap:wrap}
+.redes a{padding:8px 18px;border:1px solid #cdd9e0;border-radius:999px;font-size:.9rem;transition:all .25s}
+.redes a:hover{background:var(--azul);color:#fff;border-color:var(--azul)}
+.mapa{min-height:340px;border-radius:var(--raio)}
+/* ==========================================================
+   16. RODAPÉ
+   ========================================================== */
+footer{background:#0c2538;color:#a9c1d1;padding:64px 0 28px;font-size:.93rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:32px;margin-bottom:34px}
+footer h4{color:#fff;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;font-family:var(--corpo)}
+footer li{margin-bottom:7px}
+footer a:hover{color:var(--ouro)}
+.lema{font-family:var(--titulo);font-size:1.4rem;color:var(--ouro);font-style:italic;margin-top:12px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:.82rem;opacity:.75}
+/* ==========================================================
+   17. ANIMAÇÕES
+   ========================================================== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* ==========================================================
+   18. RESPONSIVO
+   ========================================================== */
+@media (max-width:1060px){
+  .busca-form{grid-template-columns:1fr 1fr 1fr}
+  .busca-form .btn{grid-column:1/-1}
+  .exp-grid,.pilares{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .dest-grid,.pac-grid,.dep-grid{grid-template-columns:repeat(2,1fr)}
+  .sobre-grid,.planeje-grid,.contato-grid{grid-template-columns:1fr}
+  .sobre-img{max-width:480px;outline-offset:8px}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+  .g1{grid-column:span 2} .g5,.g8{grid-column:span 2}
+}
+@media (max-width:680px){
+  section{padding:68px 0}
+  .menu-toggle{display:block}
+  .menu{position:absolute;top:76px;left:0;right:0;background:var(--azul);flex-direction:column;align-items:flex-start;padding:22px 20px 26px;gap:18px;display:none}
+  .menu.aberto{display:flex}
+  header{background:rgba(18,54,83,.95)}
+  .dest-grid,.pac-grid,.dep-grid,.exp-grid,.pilares,.duas,.foot-grid{grid-template-columns:1fr}
+  .busca-form{grid-template-columns:1fr 1fr;padding:20px}
+  .busca-form>div:first-child{grid-column:1/-1}
+  .hero{padding:120px 0 130px;min-height:86vh}
+  .dest{aspect-ratio:4/4.6}
+  .gal-grid{grid-auto-rows:150px;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     
+     ========================================================= -->
+
+<!-- ==================== CABEÇALHO ==================== -->
+<header id="topo">
+  <div class="container nav">
+    <a href="#inicio" class="logo">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#D5AA65" stroke-width="2"/><path d="M3 20c5-5 9-5 13 0s8 5 13 0" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="12" r="3.5" fill="#D5AA65"/></svg>
+      Horizonte <span>Viagens</span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <nav class="menu">
+      <a href="#inicio">Início</a><a href="#destinos">Destinos</a><a href="#pacotes">Pacotes</a>
+      <a href="#experiencias">Experiências</a><a href="#sobre">Sobre nós</a><a href="#contato">Contato</a>
+      <a href="#planeje" class="btn btn-sm">Planeje sua viagem</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="inicio">
+  <!-- IMAGEM PRINCIPAL: horizonte-hero.jpg (panorâmica, ideal 1920x1080 ou maior) -->
+  <div class="img-slot hero-img" data-label="Imagem principal do Hero (horizonte-hero.jpg)"><img src="horizonte-hero.jpg" alt="Paisagem panorâmica de destino paradisíaco"></div>
+  <div class="container hero-conteudo">
+    <h1>Seu próximo <em>horizonte</em> começa aqui.</h1>
+    <p>Descubra novos destinos, viva experiências extraordinárias e transforme seus planos de viagem em histórias inesquecíveis.</p>
+    <div class="hero-actions">
+      <a href="#destinos" class="btn">Explorar destinos</a>
+      <a href="#planeje" class="btn btn-outline">Planejar minha viagem</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BUSCADOR (envia para o WhatsApp) ==================== -->
+<div class="buscador">
+  <div class="container">
+    <form class="busca-form reveal" id="form-busca">
+      <div><label for="b-destino">Destino desejado</label><input id="b-destino" placeholder="Ex.: Paris, Noronha..."></div>
+      <div><label for="b-ida">Partida</label><input id="b-ida" type="date"></div>
+      <div><label for="b-volta">Retorno</label><input id="b-volta" type="date"></div>
+      <div><label for="b-pessoas">Viajantes</label><input id="b-pessoas" type="number" min="1" value="2"></div>
+      <div><label for="b-tipo">Tipo de viagem</label>
+        <select id="b-tipo"><option>Lazer</option><option>Romântica</option><option>Família</option><option>Aventura</option><option>Luxo</option><option>Cultural</option></select></div>
+      <button class="btn btn-azul" type="submit">Encontrar viagens</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== DESTINOS ==================== -->
+<section id="destinos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Destinos em destaque</span>
+      <h2>Para onde você quer ir?</h2>
+      <p>Do litoral brasileiro às grandes capitais do mundo: inspire-se e fale com a gente.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab ativo" data-grupo="nacional">Destinos nacionais</button>
+      <button class="tab" data-grupo="internacional">Destinos internacionais</button>
+    </div>
+    <div class="dest-grid" id="dest-grid">
+
+      <article class="dest" data-g="nacional">
+        <!-- FOTO DO DESTINO: destino-rio.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-rio.jpg">
+          <img src="destino-rio.jpeg" alt="Rio de Janeiro" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Rio de Janeiro, Brasil</small><h3>Rio de Janeiro</h3><p>Montanhas, praias e um skyline que não se esquece.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Rio de Janeiro.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest" data-g="nacional">
+        <!-- FOTO DO DESTINO: destino-noronha.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-noronha.jpg">
+          <img src="destino-noronha.jpeg" alt="Fernando de Noronha" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Pernambuco, Brasil</small><h3>Fernando de Noronha</h3><p>Águas cristalinas e vida marinha em um santuário natural.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Fernando de Noronha.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest" data-g="nacional">
+        <!-- FOTO DO DESTINO: destino-gramado.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-gramado.jpg">
+          <img src="destino-gramado.jpg" alt="Gramado" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Rio Grande do Sul, Brasil</small><h3>Gramado</h3><p>Charme serrano, gastronomia e clima aconchegante.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Gramado.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest" data-g="nacional">
+        <!-- FOTO DO DESTINO: destino-portodegalinhas.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-portodegalinhas.jpg">
+          <img src="destino-portodegalinhas.jpeg" alt="Porto de Galinhas" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Pernambuco, Brasil</small><h3>Porto de Galinhas</h3><p>Piscinas naturais e dias de mar tranquilo.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Porto de Galinhas.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest" data-g="nacional">
+        <!-- FOTO DO DESTINO: destino-maceio.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-maceio.jpg">
+          <img src="destino-maceio.jpg" alt="Maceió" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Alagoas, Brasil</small><h3>Maceió</h3><p>Mar esverdeado, falésias e praias convidativas.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Maceió.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest" data-g="nacional">
+        <!-- FOTO DO DESTINO: destino-foz.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-foz.jpg">
+          <img src="destino-foz.jpeg" alt="Foz do Iguaçu" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Paraná, Brasil</small><h3>Foz do Iguaçu</h3><p>As cataratas mais impressionantes da América do Sul.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Foz do Iguaçu.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest oculto" data-g="internacional">
+        <!-- FOTO DO DESTINO: destino-paris.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-paris.jpg">
+          <img src="destino-paris.jpg" alt="Paris" loading="lazy">
+        </div>
+        <div class="dest-info"><small>França</small><h3>Paris</h3><p>Arte, moda e cafés em uma das cidades mais icônicas do mundo.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Paris.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest oculto" data-g="internacional">
+        <!-- FOTO DO DESTINO: destino-roma.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-roma.jpg">
+          <img src="destino-roma.jpg" alt="Roma" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Itália</small><h3>Roma</h3><p>Séculos de história a cada esquina e massas inesquecíveis.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Roma.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest oculto" data-g="internacional">
+        <!-- FOTO DO DESTINO: destino-maldivas.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-maldivas.jpg">
+          <img src="destino-maldivas.jpg" alt="Maldivas" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Oceano Índico</small><h3>Maldivas</h3><p>Bangalôs sobre águas turquesa para desacelerar.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Maldivas.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest oculto" data-g="internacional">
+        <!-- FOTO DO DESTINO: destino-novayork.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-novayork.jpg">
+          <img src="destino-novayork.jpg" alt="Nova York" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Estados Unidos</small><h3>Nova York</h3><p>Energia, cultura e arranha-céus em ritmo constante.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Nova York.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest oculto" data-g="internacional">
+        <!-- FOTO DO DESTINO: destino-buenosaires.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-buenosaires.jpg">
+          <img src="destino-buenosaires.jpg" alt="Buenos Aires" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Argentina</small><h3>Buenos Aires</h3><p>Tango, livrarias, bons vinhos e arquitetura europeia.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Buenos Aires.">Conhecer destino →</a></div>
+      </article>
+      <article class="dest oculto" data-g="internacional">
+        <!-- FOTO DO DESTINO: destino-santiago.jpg -->
+        <div class="img-slot" style="position:absolute;inset:0" data-label="destino-santiago.jpg">
+          <img src="destino-santiago.jpg" alt="Santiago" loading="lazy">
+        </div>
+        <div class="dest-info"><small>Chile</small><h3>Santiago</h3><p>Cidade cercada pela Cordilheira dos Andes e vinícolas.</p>
+          <a class="btn-link" data-zap="Olá! Quero conhecer o destino Santiago.">Conhecer destino →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PACOTES ==================== -->
+<section class="pacotes" id="pacotes">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pacotes de viagens</span>
+      <h2>Roteiros prontos para inspirar</h2>
+      <p>Informações e preços <span class="tag-demo">demonstrativos</span>, apenas para ilustrar o layout.</p>
+    </div>
+    <div class="tabs" id="tabs-pacotes">
+      <button class="tab ativo" data-c="todos">Todos</button>
+      <button class="tab" data-c="Viagens nacionais">Viagens nacionais</button>
+      <button class="tab" data-c="Viagens internacionais">Viagens internacionais</button>
+      <button class="tab" data-c="Pacotes românticos">Pacotes românticos</button>
+      <button class="tab" data-c="Viagens em família">Viagens em família</button>
+      <button class="tab" data-c="Viagens de aventura">Viagens de aventura</button>
+      <button class="tab" data-c="Pacotes de luxo">Pacotes de luxo</button>
+    </div>
+    <div class="pac-grid" id="pac-grid">
+      <article class="pac reveal" data-c="Viagens nacionais">
+        <!-- FOTO DO PACOTE: pacote-praias.jpg -->
+        <div class="img-slot" data-label="pacote-praias.jpg">
+          <span class="pac-cat">Viagens nacionais</span>
+          <img src="pacote-praias.jpeg" alt="Praias do Nordeste" loading="lazy">
+        </div>
+        <div class="pac-body">
+          <h3>Praias do Nordeste</h3><span class="pac-dest">📍 Maceió e Porto de Galinhas</span>
+          <div class="pac-meta"><span>🕒 7 dias</span><span>🌙 6 diárias</span></div>
+          <div class="pac-meta"><span>🏨 Resort/pousada (exemplo)</span></div>
+          <ul><li>Aéreo (exemplo)</li><li>Café da manhã</li><li>Traslados</li></ul>
+          <div class="pac-foot"><div class="preco"><small>a partir de (demonstrativo)</small><strong>R$ 0.000</strong></div>
+            <a class="btn btn-sm btn-azul" data-zap="Olá! Gostaria de consultar o pacote Praias do Nordeste (Maceió e Porto de Galinhas).">Consultar pacote</a></div>
+        </div>
+      </article>
+      <article class="pac reveal" data-c="Viagens internacionais">
+        <!-- FOTO DO PACOTE: pacote-europa.jpg -->
+        <div class="img-slot" data-label="pacote-europa.jpg">
+          <span class="pac-cat">Viagens internacionais</span>
+          <img src="pacote-europa.jpeg" alt="Clássicos da Europa" loading="lazy">
+        </div>
+        <div class="pac-body">
+          <h3>Clássicos da Europa</h3><span class="pac-dest">📍 Paris e Roma</span>
+          <div class="pac-meta"><span>🕒 12 dias</span><span>🌙 11 diárias</span></div>
+          <div class="pac-meta"><span>🏨 Hotéis 4 estrelas (exemplo)</span></div>
+          <ul><li>Aéreo (exemplo)</li><li>Café da manhã</li><li>Passeios guiados</li></ul>
+          <div class="pac-foot"><div class="preco"><small>a partir de (demonstrativo)</small><strong>US$ 0.000</strong></div>
+            <a class="btn btn-sm btn-azul" data-zap="Olá! Gostaria de consultar o pacote Clássicos da Europa (Paris e Roma).">Consultar pacote</a></div>
+        </div>
+      </article>
+      <article class="pac reveal" data-c="Pacotes românticos">
+        <!-- FOTO DO PACOTE: pacote-romantico.jpg -->
+        <div class="img-slot" data-label="pacote-romantico.jpg">
+          <span class="pac-cat">Pacotes românticos</span>
+          <img src="pacote-romantico.jpg" alt="Lua de mel nas Maldivas" loading="lazy">
+        </div>
+        <div class="pac-body">
+          <h3>Lua de mel nas Maldivas</h3><span class="pac-dest">📍 Maldivas</span>
+          <div class="pac-meta"><span>🕒 8 dias</span><span>🌙 7 diárias</span></div>
+          <div class="pac-meta"><span>🏨 Bangalô sobre a água (exemplo)</span></div>
+          <ul><li>Aéreo (exemplo)</li><li>Meia pensão</li><li>Traslado de lancha</li></ul>
+          <div class="pac-foot"><div class="preco"><small>a partir de (demonstrativo)</small><strong>US$ 0.000</strong></div>
+            <a class="btn btn-sm btn-azul" data-zap="Olá! Gostaria de consultar o pacote Lua de mel nas Maldivas (Maldivas).">Consultar pacote</a></div>
+        </div>
+      </article>
+      <article class="pac reveal" data-c="Viagens em família">
+        <!-- FOTO DO PACOTE: pacote-familia.jpg -->
+        <div class="img-slot" data-label="pacote-familia.jpg">
+          <span class="pac-cat">Viagens em família</span>
+          <img src="pacote-familia.jpg" alt="Serra gaúcha em família" loading="lazy">
+        </div>
+        <div class="pac-body">
+          <h3>Serra gaúcha em família</h3><span class="pac-dest">📍 Gramado</span>
+          <div class="pac-meta"><span>🕒 5 dias</span><span>🌙 4 diárias</span></div>
+          <div class="pac-meta"><span>🏨 Hotel com lazer infantil (exemplo)</span></div>
+          <ul><li>Café da manhã</li><li>Ingressos de atrações</li><li>Traslados</li></ul>
+          <div class="pac-foot"><div class="preco"><small>a partir de (demonstrativo)</small><strong>R$ 0.000</strong></div>
+            <a class="btn btn-sm btn-azul" data-zap="Olá! Gostaria de consultar o pacote Serra gaúcha em família (Gramado).">Consultar pacote</a></div>
+        </div>
+      </article>
+      <article class="pac reveal" data-c="Viagens de aventura">
+        <!-- FOTO DO PACOTE: pacote-aventura.jpg -->
+        <div class="img-slot" data-label="pacote-aventura.jpg">
+          <span class="pac-cat">Viagens de aventura</span>
+          <img src="pacote-aventura.jpg" alt="Cataratas e natureza" loading="lazy">
+        </div>
+        <div class="pac-body">
+          <h3>Cataratas e natureza</h3><span class="pac-dest">📍 Foz do Iguaçu</span>
+          <div class="pac-meta"><span>🕒 4 dias</span><span>🌙 3 diárias</span></div>
+          <div class="pac-meta"><span>🏨 Pousada na região (exemplo)</span></div>
+          <ul><li>Passeios de aventura</li><li>Café da manhã</li><li>Guia local</li></ul>
+          <div class="pac-foot"><div class="preco"><small>a partir de (demonstrativo)</small><strong>R$ 0.000</strong></div>
+            <a class="btn btn-sm btn-azul" data-zap="Olá! Gostaria de consultar o pacote Cataratas e natureza (Foz do Iguaçu).">Consultar pacote</a></div>
+        </div>
+      </article>
+      <article class="pac reveal" data-c="Pacotes de luxo">
+        <!-- FOTO DO PACOTE: pacote-luxo.jpg -->
+        <div class="img-slot" data-label="pacote-luxo.jpg">
+          <span class="pac-cat">Pacotes de luxo</span>
+          <img src="pacote-luxo.jpg" alt="Noronha exclusivo" loading="lazy">
+        </div>
+        <div class="pac-body">
+          <h3>Noronha exclusivo</h3><span class="pac-dest">📍 Fernando de Noronha</span>
+          <div class="pac-meta"><span>🕒 6 dias</span><span>🌙 5 diárias</span></div>
+          <div class="pac-meta"><span>🏨 Pousada premium (exemplo)</span></div>
+          <ul><li>Aéreo (exemplo)</li><li>Passeios privativos</li><li>Concierge</li></ul>
+          <div class="pac-foot"><div class="preco"><small>a partir de (demonstrativo)</small><strong>R$ 00.000</strong></div>
+            <a class="btn btn-sm btn-azul" data-zap="Olá! Gostaria de consultar o pacote Noronha exclusivo (Fernando de Noronha).">Consultar pacote</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="nota">Valores e condições fictícios. Não representam ofertas reais.</p>
+  </div>
+</section>
+
+<!-- ==================== EXPERIÊNCIAS ==================== -->
+<section class="experiencias" id="experiencias">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Estilos de viagem</span>
+      <h2>Que experiência você quer viver?</h2>
+      <p>Escolha o estilo que combina com você e conte com nossa orientação.</p>
+    </div>
+    <div class="exp-grid" id="exp-grid">
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Praias paradisíacas.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-praias.jpg -->
+        <div class="img-slot" data-label="experiencia-praias.jpg"><img src="experiencia-praias.jpeg" alt="Praias paradisíacas" loading="lazy"></div>
+        <div class="exp-body"><h3>Praias paradisíacas</h3><p>Mar azul, areia clara e dias para desacelerar.</p></div>
+      </a>
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Montanhas e natureza.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-montanhas.jpg -->
+        <div class="img-slot" data-label="experiencia-montanhas.jpg"><img src="experiencia-montanhas.jpeg" alt="Montanhas e natureza" loading="lazy"></div>
+        <div class="exp-body"><h3>Montanhas e natureza</h3><p>Trilhas, paisagens e ar puro.</p></div>
+      </a>
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Turismo cultural.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-cultural.jpg -->
+        <div class="img-slot" data-label="experiencia-cultural.jpg"><img src="experiencia-cultural.jpg" alt="Turismo cultural" loading="lazy"></div>
+        <div class="exp-body"><h3>Turismo cultural</h3><p>Museus, história e tradições locais.</p></div>
+      </a>
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Viagens românticas.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-romantica.jpg -->
+        <div class="img-slot" data-label="experiencia-romantica.jpg"><img src="experiencia-romantica.jpeg" alt="Viagens românticas" loading="lazy"></div>
+        <div class="exp-body"><h3>Viagens românticas</h3><p>Cenários especiais para viver a dois.</p></div>
+      </a>
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Aventuras e ecoturismo.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-aventura.jpg -->
+        <div class="img-slot" data-label="experiencia-aventura.jpg"><img src="experiencia-aventura.jpeg" alt="Aventuras e ecoturismo" loading="lazy"></div>
+        <div class="exp-body"><h3>Aventuras e ecoturismo</h3><p>Adrenalina e contato com a natureza.</p></div>
+      </a>
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Gastronomia e experiências locais.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-gastronomia.jpg -->
+        <div class="img-slot" data-label="experiencia-gastronomia.jpg"><img src="experiencia-gastronomia.jpg" alt="Gastronomia e experiências locais" loading="lazy"></div>
+        <div class="exp-body"><h3>Gastronomia e experiências locais</h3><p>Sabores e histórias de cada lugar.</p></div>
+      </a>
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Viagens em família.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-familia.jpg -->
+        <div class="img-slot" data-label="experiencia-familia.jpg"><img src="experiencia-familia.jpeg" alt="Viagens em família" loading="lazy"></div>
+        <div class="exp-body"><h3>Viagens em família</h3><p>Roteiros pensados para todas as idades.</p></div>
+      </a>
+      <a class="exp reveal" data-zap="Olá! Tenho interesse em viagens do estilo: Turismo de luxo.">
+        <!-- FOTO DA EXPERIÊNCIA: experiencia-luxo.jpg -->
+        <div class="img-slot" data-label="experiencia-luxo.jpg"><img src="experiencia-luxo.jpg" alt="Turismo de luxo" loading="lazy"></div>
+        <div class="exp-body"><h3>Turismo de luxo</h3><p>Conforto e exclusividade em cada detalhe.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== POR QUE A HORIZONTE ==================== -->
+<section id="diferenciais">
+  <div class="container">
+    <div class="section-head centro reveal"><span class="eyebrow">Nossos pilares</span><h2>Por que viajar com a Horizonte?</h2></div>
+    <div class="pilares">
+      <div class="pilar reveal"><div class="ic">🧭</div><h3>Atendimento personalizado</h3><p>Cada viagem considera os desejos e as necessidades do viajante.</p></div>
+      <div class="pilar reveal"><div class="ic">🗺️</div><h3>Planejamento cuidadoso</h3><p>Organização de destinos, hospedagens e experiências para proporcionar tranquilidade.</p></div>
+      <div class="pilar reveal"><div class="ic">🌍</div><h3>Diversidade de destinos</h3><p>Opções de viagens nacionais e internacionais.</p></div>
+      <div class="pilar reveal"><div class="ic">🤝</div><h3>Suporte ao viajante</h3><p>Atendimento e orientação durante o processo de planejamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SOBRE NÓS ==================== -->
+<section class="sobre" id="sobre">
+  <div class="container sobre-grid">
+    <!-- IMAGEM SOBRE NÓS: sobre-horizonte.jpg -->
+    <div class="img-slot sobre-img reveal" data-label="sobre-horizonte.jpg"><img src="horizonte_viagens_logo.png" alt="Equipe e experiências de viagem"></div>
+    <div class="reveal">
+      <span class="eyebrow">Sobre nós</span>
+      <h2>Viajar é descobrir o mundo e a si mesmo</h2>
+      <p>Acreditamos que viajar é muito mais do que conhecer novos lugares. É descobrir culturas, viver experiências, criar memórias e enxergar o mundo por novas perspectivas.</p>
+      <p>A Horizonte Viagens nasceu com o propósito de aproximar pessoas de seus destinos dos sonhos, oferecendo orientação, planejamento e experiências que tornam cada viagem especial.</p>
+      <p class="assin">Nosso horizonte é ajudar você a descobrir o seu.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DEPOIMENTOS  ==================== -->
+<section id="depoimentos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Depoimentos</span>
+      <h2>O que os viajantes dizem</h2>
+      <p><span class="tag-demo">exemplos editáveis</span> Textos fictícios, apenas para demonstração. Não são opiniões reais.</p>
+    </div>
+    <div class="dep-grid" id="dep-grid">
+      <article class="dep reveal">
+        <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+        <blockquote>“Contei como imaginava a lua de mel e a equipe montou um roteiro que parecia feito sob medida.
+		Do voo à hospedagem, tudo foi explicado com clareza, e eu só precisei me preocupar em aproveitar.”</blockquote>
+        <div class="dep-autor">
+          <!-- FOTO DO CLIENTE (opcional): depoimento-01.jpg -->
+          <div class="img-slot avatar" data-label="depoimento-01.jpg"><img src="pessoa1.png" alt="Cliente Exemplo 1" loading="lazy"></div>
+          <div><strong>Mariana Alves</strong><small>Viagem: Maldivas · <span class="tag-demo">exemplo</span></small></div>
+        </div>
+      </article>
+      <article class="dep reveal">
+        <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+        <blockquote>“Queria conhecer a Europa sem correria e sem dor de cabeça. 
+		O planejamento foi organizado, com dicas de passeios e de horários que fizeram diferença. 
+		Já estou pensando na próxima viagem”</blockquote>
+        <div class="dep-autor">
+          <!-- FOTO DO CLIENTE (opcional): depoimento-02.jpg -->
+          <div class="img-slot avatar" data-label="depoimento-02.jpg"><img src="pessoa4.png" alt="Cliente Exemplo 2" loading="lazy"></div>
+          <div><strong>Ricardo Menezes</strong><small>Viagem: Paris · <span class="tag-demo">exemplo</span></small></div>
+        </div>
+      </article>
+      <article class="dep reveal">
+        <div class="estrelas" aria-label="5 estrelas">★★★★★</div>
+        <blockquote>“Fomos com as crianças e tudo foi pensado para os pequenos se divertirem. 
+		O atendimento respondeu cada dúvida antes da viagem, 
+		e a gente voltou com muitas histórias para contar.”</blockquote>
+        <div class="dep-autor">
+          <!-- FOTO DO CLIENTE (opcional): depoimento-03.jpg -->
+          <div class="img-slot avatar" data-label="depoimento-03.jpg"><img src="pessoa2.png" alt="Cliente Exemplo 3" loading="lazy"></div>
+          <div><strong>Lucas Prado</strong><small>Viagem: Gramado · <span class="tag-demo">exemplo</span></small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALERIA ==================== -->
+<section class="galeria" id="galeria">
+  <div class="container">
+    <div class="section-head reveal"><span class="eyebrow">Galeria</span><h2>Momentos que inspiram</h2></div>
+    <div class="gal-grid" id="gal-grid">
+      <!-- FOTO DA GALERIA: galeria-01.jpg -->
+      <div class="img-slot g1 reveal" data-label="galeria-01.jpg"><img src="galeria1.jpg" alt="Praia" loading="lazy"></div>
+      <!-- FOTO DA GALERIA: galeria-02.jpg -->
+      <div class="img-slot g2 reveal" data-label="galeria-02.jpg"><img src="galeria2.jpeg" alt="Montanha" loading="lazy"></div>
+      <!-- FOTO DA GALERIA: galeria-03.jpg -->
+      <div class="img-slot g3 reveal" data-label="galeria-03.jpg"><img src="galeria3.jpeg" alt="Cidade histórica" loading="lazy"></div>
+      <!-- FOTO DA GALERIA: galeria-04.jpg -->
+      <div class="img-slot g4 reveal" data-label="galeria-04.jpg"><img src="galeria4.jpg" alt="Paisagem natural" loading="lazy"></div>
+      <!-- FOTO DA GALERIA: galeria-05.jpg -->
+      <div class="img-slot g5 reveal" data-label="galeria-05.jpg"><img src="galeria5.jpeg" alt="Hotel" loading="lazy"></div>
+      <!-- FOTO DA GALERIA: galeria-06.jpg -->
+      <div class="img-slot g6 reveal" data-label="galeria-06.jpg"><img src="galeria6.jpg" alt="Gastronomia" loading="lazy"></div>
+      <!-- FOTO DA GALERIA: galeria-07.jpg -->
+      <div class="img-slot g7 reveal" data-label="galeria-07.jpg"><img src="galeria7.jpg" alt="Ponto turístico" loading="lazy"></div>
+      <!-- FOTO DA GALERIA: galeria-08.jpg -->
+      <div class="img-slot g8 reveal" data-label="galeria-08.jpg"><img src="galeria8.jpeg" alt="Paisagem natural" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PLANEJE SUA VIAGEM ==================== -->
+<section class="planeje" id="planeje">
+  <div class="container planeje-grid">
+    <div class="reveal">
+      <span class="eyebrow">Atendimento personalizado</span>
+      <h2>Vamos descobrir seu próximo destino?</h2>
+      <p>Conte para nós o que você está imaginando. Nossa equipe poderá ajudar a transformar seus planos em uma experiência de viagem.</p>
+    </div>
+    <form class="plan-form reveal" id="form-plano" novalidate>
+      <div class="duas">
+        <div><label for="p-nome">Nome</label><input id="p-nome" name="nome" required autocomplete="name"></div>
+        <div><label for="p-email">E-mail</label><input id="p-email" name="email" type="email" required autocomplete="email"></div>
+      </div>
+      <div class="duas">
+        <div><label for="p-tel">Telefone/WhatsApp</label><input id="p-tel" name="telefone" type="tel" required autocomplete="tel"></div>
+        <div><label for="p-destino">Destino desejado</label><input id="p-destino" name="destino"></div>
+      </div>
+      <div class="duas">
+        <div><label for="p-data">Data aproximada</label><input id="p-data" name="data" placeholder="Ex.: julho de 2027"></div>
+        <div><label for="p-pessoas">Viajantes</label><input id="p-pessoas" name="viajantes" type="number" min="1" value="2"></div>
+      </div>
+      <div><label for="p-tipo">Tipo de viagem</label>
+        <select id="p-tipo" name="tipo"><option>Lazer</option><option>Romântica</option><option>Família</option><option>Aventura</option><option>Luxo</option><option>Cultural</option></select></div>
+      <div><label for="p-msg">Informações adicionais</label><textarea id="p-msg" name="mensagem"></textarea></div>
+      <button class="btn btn-azul" type="submit">Solicitar atendimento</button>
+      <p id="retorno" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== CONTATO ==================== -->
+<section id="contato">
+  <div class="container contato-grid">
+    <div class="reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Fale com a Horizonte</h2>
+      <p style="color:var(--suave);margin:12px 0 26px">Dados <span class="tag-demo">demonstrativos</span></p>
+      <ul class="info-lista" id="info-contato"></ul>
+      <div class="redes" id="redes-contato"></div>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d17311306.454815377!2d61.56369383411575!3d-74.64352502711762!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1795702635024!5m2!1spt-BR!2sbr"
+
+ style="width:100%;border:0;border-radius:20px;min-height:320px"
+  loading="lazy" allowfullscreen title="Localização no mapa"></iframe>
+  </div>
+</section>
+</main>
+
+<!-- ==================== RODAPÉ ==================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div><a href="#inicio" class="logo">Horizonte <span>Viagens</span></a><p class="lema">Seu mundo, novos horizontes.</p></div>
+      <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#destinos">Destinos</a></li><li><a href="#pacotes">Pacotes</a></li><li><a href="#experiencias">Experiências</a></li><li><a href="#sobre">Sobre nós</a></li><li><a href="#contato">Contato</a></li></ul></div>
+      <div><h4>Destinos em destaque</h4><ul><li><a href="#destinos">Rio de Janeiro</a></li><li><a href="#destinos">Fernando de Noronha</a></li><li><a href="#destinos">Paris</a></li><li><a href="#destinos">Maldivas</a></li></ul></div>
+      <div><h4>Contato</h4><ul id="foot-contato"></ul></div>
+    </div>
+    <p class="copy">© <span id="ano">2026</span> Deyver Matheus. Todos os direitos reservados. Site demonstrativo, com dados fictícios.</p>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   CONFIGURAÇÃO: todos os valores abaixo são DEMONSTRATIVOS
+   ========================================================== */
+const CONFIG = {
+  whatsapp: "5500000000000", // país + DDD + número, só dígitos
+  telefone: "(00) 0000-0000",
+  email: "contato@horizonteviagens.exemplo",
+  endereco: "Av. Exemplo, 1000 - Centro, Cidade/UF",
+  horario: "Seg a Sex, 9h às 18h · Sáb, 9h às 13h",
+  redes: { Instagram:"https://instagram.com/", Facebook:"https://facebook.com/", YouTube:"https://youtube.com/" },
+  formAction: "" // opcional: URL de serviço de formulários (Formspree etc.) para envio por e-mail
+};
+
+/* ==========================================================
+   FUNÇÕES AUXILIARES
+   Os cards de imagens estão escritos no HTML acima (com <img> e comentários).
+   Links de WhatsApp: qualquer elemento com data-zap="mensagem".
+   ========================================================== */
+const $ = id => document.getElementById(id);
+const zap = msg => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+document.querySelectorAll("[data-zap]").forEach(a => { a.href = zap(a.dataset.zap); a.target = "_blank"; a.rel = "noopener"; });
+
+/* Destinos: abas Nacionais / Internacionais */
+document.querySelectorAll("[data-grupo]").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("[data-grupo]").forEach(x => x.classList.remove("ativo")); b.classList.add("ativo");
+  document.querySelectorAll(".dest").forEach(d => d.classList.toggle("oculto", d.dataset.g !== b.dataset.grupo));
+}));
+
+/* Pacotes: filtro por categoria */
+$("tabs-pacotes").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  $("tabs-pacotes").querySelectorAll(".tab").forEach(x => x.classList.remove("ativo")); b.classList.add("ativo");
+  document.querySelectorAll(".pac").forEach(p => p.classList.toggle("oculto", b.dataset.c !== "todos" && p.dataset.c !== b.dataset.c));
+});
+
+/* ---------- Contato ---------- */
+$("info-contato").innerHTML = `
+  <li><strong>Telefone</strong>${CONFIG.telefone}</li>
+  <li><strong>WhatsApp</strong><a href="${zap("Olá! Vim pelo site da Horizonte Viagens.")}" target="_blank" rel="noopener" style="color:var(--oceano);font-weight:600">Conversar agora</a></li>
+  <li><strong>E-mail</strong>${CONFIG.email}</li>
+  <li><strong>Endereço</strong>${CONFIG.endereco}</li>
+  <li><strong>Atendimento</strong>${CONFIG.horario}</li>`;
+$("redes-contato").innerHTML = Object.entries(CONFIG.redes).map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+$("foot-contato").innerHTML = `<li>${CONFIG.telefone}</li><li>${CONFIG.email}</li><li>${Object.entries(CONFIG.redes).map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" · ")}</li>`;
+
+/* ==========================================================
+   FORMULÁRIOS
+   ========================================================== */
+// Buscador: monta a mensagem e abre o WhatsApp
+$("form-busca").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim();
+  const msg = `Olá! Gostaria de encontrar uma viagem.\nDestino: ${v("b-destino") || "a definir"}\nPartida: ${v("b-ida") || "a definir"}\nRetorno: ${v("b-volta") || "a definir"}\nViajantes: ${v("b-pessoas")}\nTipo: ${v("b-tipo")}`;
+  window.open(zap(msg), "_blank", "noopener");
+});
+// Planeje sua viagem: valida, (opcional) envia a um serviço e oferece o WhatsApp
+$("form-plano").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target, ret = $("retorno");
+  if (!f.checkValidity()) { ret.style.color = "#b13a2c"; ret.textContent = "Preencha nome, e-mail válido e telefone."; return; }
+  ret.style.color = "";
+  const d = Object.fromEntries(new FormData(f));
+  if (CONFIG.formAction) {
+    try { await fetch(CONFIG.formAction, {method:"POST", body:new FormData(f), headers:{Accept:"application/json"}}); }
+    catch { ret.style.color = "#b13a2c"; ret.textContent = "Não foi possível enviar agora. Tente pelo WhatsApp."; return; }
+  }
+  const msg = `Olá! Meu nome é ${d.nome}.\nDestino: ${d.destino || "a definir"}\nData: ${d.data || "a definir"}\nViajantes: ${d.viajantes}\nTipo: ${d.tipo}\nContato: ${d.telefone} / ${d.email}\n${d.mensagem || ""}`;
+  ret.textContent = "Solicitação registrada (demonstração). Abrindo o WhatsApp...";
+  window.open(zap(msg), "_blank", "noopener");
+  f.reset();
+});
+
+/* ==========================================================
+   INTERFACE
+   ========================================================== */
+// Imagem ausente: mantém o espaço reservado
+document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.classList.add("sem-imagem"); }, true);
+document.querySelectorAll(".img-slot img").forEach(i => { if (i.complete && !i.naturalWidth) i.classList.add("sem-imagem"); });
+// Menu mobile
+const toggle = document.querySelector(".menu-toggle"), menu = document.querySelector(".menu");
+toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", menu.classList.toggle("aberto")));
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("aberto")));
+// Cabeçalho ao rolar
+const head = $("topo"), onScroll = () => head.classList.toggle("rolou", scrollY > 40);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+// Animações de entrada
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); obs.unobserve(e.target); } }), {threshold:.1});
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+$("ano").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
